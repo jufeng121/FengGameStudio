@@ -1,0 +1,98 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>小鸭归队 · Duckling Parade</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;touch-action:none}
+:root{--ink:#154c50;--milk:#fffcef;--gold:#ffcb43;--sh:#0a696c44;--gap:clamp(14px,2.4vmin,30px)}
+body{margin:0;overflow:hidden;background:#86dfeb;color:var(--ink);font:800 16px/1.4 'Microsoft YaHei','PingFang SC',sans-serif}
+#sea,main,#dialog,#markers{position:fixed;inset:0;width:100%;height:100%}
+main,#markers{pointer-events:none}
+button{pointer-events:auto;cursor:pointer;font:inherit;color:inherit;border:0;background:none;padding:0;transition:transform .15s,filter .15s;display:inline-flex;justify-content:center;align-items:center;gap:.4em;white-space:nowrap}
+button:hover{filter:brightness(1.055);transform:translateY(-2px) scale(1.04)}
+button:active{transform:translateY(3px) scale(.97)}
+button:focus-visible{outline:4px solid white;outline-offset:5px}
+svg{width:1.35em;height:1.35em;display:inline-block;overflow:visible;vertical-align:middle;flex-shrink:0}
+[hidden]{display:none!important}
+#tools{position:absolute;right:var(--gap);top:var(--gap);display:flex;gap:11px}
+.round,.chip,.big,.stage,.panel{background:var(--milk);border:3px solid white;border-radius:100px;box-shadow:0 4px 0 #c6e5d7,0 7px 14px var(--sh)}
+.round{width:clamp(40px,6.2vmin,58px);aspect-ratio:1;font-size:clamp(15px,2.4vmin,22px)}
+#menu{width:min(48vw,83vh);text-align:center;position:absolute;left:4.5%;top:48%;transform:translateY(-50%);font-size:min(2.1vw,3.65vh)}
+#logo{display:block;width:100%;height:auto;margin:0 auto -.12em;filter:drop-shadow(0 .2em .1em #26666d42);animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-.17em) rotate(-1deg)}}
+.stage{display:flex;align-items:center;justify-content:space-between;font-size:.71em;padding:.26em .42em;gap:.55em;margin:.78em auto 1.28em;width:fit-content;background:#135a60de;color:white;border:2px solid #ffffffad;box-shadow:0 4px 8px #16616624}
+.stage button{width:1.75em;height:1.75em;border-radius:50%;background:#fff3}
+#stageName{letter-spacing:.06em;min-width:7.6em}
+#stageName b{color:#ffdf78;margin-right:.55em;font:900 1.05em Arial}
+.big{background:linear-gradient(#ffe981 0%,#ffcf44 70%);color:#70421f;border:.15em solid #fffce4;box-shadow:inset 0 -.17em 0 #ffb02e,0 .18em 0 #cf762b,0 .28em 0 #fffcde,0 .5em .58em #16656b52;height:2.48em;min-width:9.2em;padding:0 1.1em .12em;font-size:1.05em;letter-spacing:.095em;text-shadow:0 .07em #fff8;font-weight:1000}
+.big svg{width:1em;height:1em}
+#mapBtn{position:absolute;left:var(--gap);bottom:var(--gap);font-size:19px}
+#mapBtn.open{width:clamp(115px,22vmin,182px);background:#164e5ac9;box-shadow:0 4px 15px #184e5a44}
+#mapBtn canvas{width:100%;height:auto}
+#mapBtn:not(.open) canvas,#mapBtn.open svg{display:none}
+#stylePicker{position:absolute;left:var(--gap);top:var(--gap);font-size:clamp(13px,2vmin,18px);padding:.45em 1em;min-height:2.4em}
+#wardrobe .hats{display:grid;grid-template-columns:1fr 1fr;gap:.65em;margin:.95em auto 1.55em}
+.hats button{flex-direction:column;gap:.36em;font-size:.84em;background:#e6f4df;padding:.77em .3em;border-radius:18px;border:3px solid #dcf0d7}
+.hats button.chosen{border-color:#ffbc24;background:#fff1ac}
+.hats button:disabled{cursor:default;background:#e8edeb;border-color:#e8edeb;color:#567476}
+.hats button:disabled svg{filter:grayscale(.86);opacity:.72}.hats small{font-size:.72em}
+.hats svg{width:3.4em;height:2.6em}
+#hud{position:absolute;left:var(--gap);top:var(--gap);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:.49em;font:900 clamp(16px,2.6vmin,24px) Arial,sans-serif;height:2.25em;padding:0 .72em;letter-spacing:.03em}
+.chip svg{width:1.58em;height:1.55em}
+#stars{display:flex;gap:.11em}
+.empty{filter:grayscale(100%);opacity:.31}
+#goal{font-size:clamp(13px,1.92vmin,19px);position:absolute;top:calc(var(--gap) + clamp(50px,7.6vmin,70px));left:var(--gap);padding:.46em 1.06em;background:#10555dd6;color:white;border-radius:50px;letter-spacing:.055em}
+#hint{display:flex;position:absolute;bottom:4%;left:50%;transform:translateX(-50%);color:white;align-items:center;gap:1em;white-space:nowrap;font-size:clamp(12px,1.95vmin,19px);background:#10555dca;padding:.72em 1.3em;border-radius:2em;transition:opacity .55s}
+kbd{font:bold .91em Arial,sans-serif;display:inline-block;border-radius:6px;padding:.25em .5em;background:var(--milk);color:var(--ink);box-shadow:0 2px 0 #c2e4d1}
+#dash{position:absolute;bottom:4%;right:3%;border-radius:50%;width:clamp(72px,11.8vmin,108px);aspect-ratio:1;flex-direction:column;gap:0;font-size:clamp(12px,1.9vmin,17px);background:conic-gradient(#ffd555 var(--p,100%),#9cc6c7 0);border:4px solid var(--milk);box-shadow:0 5px 0 #18586365,0 8px 14px #165f6536;color:#614524}
+#dash svg{width:2.5em;height:2.22em}
+#guide{position:absolute;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:#fffdef;box-shadow:0 3px 8px #103f5144;border:3px solid #ffca37;transform:translate(-50%,-50%);font-size:24px}
+#needle{position:absolute;width:100%;height:100%}
+#needle:after{content:'';position:absolute;top:calc(50% - 9px);left:calc(100% + 1px);border-left:13px solid #ffca37;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.marker{position:absolute;font-size:22px;filter:drop-shadow(0 3px 2px #18666a45);transform:translate(-50%,-100%);line-height:1}
+#toast{position:absolute;top:19%;left:50%;transform:translateX(-50%);font-size:clamp(16px,2.8vmin,26px);white-space:nowrap;color:white;letter-spacing:.075em;text-shadow:0 2px 5px #145666,0 0 10px #145666}
+#dialog{z-index:6;background:#093e494d;backdrop-filter:blur(5px);display:grid;place-items:center;pointer-events:auto}
+.panel{position:relative;text-align:center;width:min(90vw,415px);border-radius:36px;padding:1.65em 1em 1.45em;box-shadow:0 8px #c6e5d7,0 16px 60px #0c3d5266;font-size:clamp(15px,2.65vmin,21px);animation:pop .34s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(15px) scale(.91)}}
+#place{font-size:.74em;color:#498a82;letter-spacing:.12em}
+h1{font-size:1.6em;margin:.12em 0 .33em}
+#score{display:flex;justify-content:center;gap:.22em;margin:.6em 0 .9em}
+#score svg{width:2.3em;height:2.3em}
+#score svg:nth-child(2){transform:translateY(-12%) scale(1.2)}
+#stats{white-space:pre-line;line-height:1.82;font-size:.75em;font-weight:bold;margin:.8em 0 1.35em;color:#457576}
+.links{display:flex;justify-content:center;gap:2.5em;margin-top:1.75em;font-size:.78em}
+#stick{position:absolute;transform:translate(-50%,-50%);width:104px;height:104px;border:3px solid #fffb;background:#10555d33;border-radius:50%}
+#stick i{display:block;width:42px;height:42px;background:#fff9da;border-radius:50%;margin:28px}
+@media(max-aspect-ratio:1/1){#menu{width:min(92vw,58vh);font-size:min(4.15vw,2.62vh);top:27%;left:50%;transform:translate(-50%,-50%)}#hint{bottom:17%;left:50%;max-width:94vw;gap:.55em;padding:.72em .85em}#tools{gap:7px}#hud{gap:7px}.chip{padding:0 .46em}.round{width:36px}#guide{width:42px;height:42px;font-size:19px}}
+@media(max-height:490px){.panel{padding:.75em 1em}.links{margin-top:1.3em}#hint{bottom:10%;font-size:11px;padding:.58em .85em}#wardrobe .hats{margin:.65em auto 1em}.hats button{padding:.38em .3em}#menu{font-size:max(14px,3.6vh)}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="duck" viewBox="0 0 48 48"><path fill="#ffcd36" stroke="#dc8322" stroke-width="2" d="M4 27Q2 7 19 8Q14 0 24 6Q35 5 40 18Q47 42 24 43Q3 43 4 27Z"/><g fill="#492e1e"><ellipse cx="14" cy="24" rx="2.6" ry="3.5"/><ellipse cx="32" cy="24" rx="2.6" ry="3.5"/></g><path d="M15 31Q23 24 31 31Q24 38 15 31" fill="#ff7426"/><path d="M10 31h2m22 0h2" stroke="#ff9152" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="star" viewBox="0 0 48 48"><path fill="#ffd448" stroke="#ed9925" stroke-width="2.4" d="M20 6Q24 -1 28 6L33 15L43 17Q49 18 44 24L37 31L38 41Q39 47 32 44L24 40L15 44Q8 47 10 40L11 31L4 24Q-1 18 6 17L16 15Z"/><path fill="none" stroke="#fff8ab" stroke-width="4" stroke-linecap="round" d="M10 21L19 19L23 11"/></symbol>
+<symbol id="home" viewBox="0 0 32 32"><path fill="#ffcb5b" d="M5 14L16 3L27 14V29H5Z"/><path d="M2 16L16 3L30 16" stroke="#ea6342" stroke-linecap="round" stroke-width="4" fill="none"/><path fill="#955739" d="M12 29V18H20V29Z"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="currentColor" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M4 5Q4 0 9 3L21 10Q24 12 21 14L9 21Q4 24 4 19Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.8"/></symbol>
+<symbol id="speaker" viewBox="0 0 24 24"><path d="M2 8H6L13 3V21L6 16H2Z" fill="currentColor"/><path d="M16 8q3 4 0 8M19 5q6 7 0 14" stroke="currentColor" stroke-width="2.3" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M2 8H6L13 3V21L6 16H2Z" fill="currentColor"/><path d="M16 9l6 6m0-6-6 6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></symbol>
+<symbol id="go" viewBox="0 0 40 32"><path d="M10 6H20L28 16L20 26H10L18 16ZM23 6H31L39 16L31 26H23L31 16Z" fill="currentColor"/><path stroke="currentColor" d="M4 11h6M2 16h10M4 21h6" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="pin" viewBox="0 0 36 30"><path d="M4 5Q18 9 32 5L18 23Z" stroke="white" stroke-width="7" stroke-linejoin="round" fill="white"/><path d="M4 5Q18 9 32 5L18 23Z" stroke="#ffb423" stroke-width="2.5" stroke-linejoin="round" fill="#ffcf30"/></symbol>
+<symbol id="hat0" viewBox="0 0 48 38"><path d="M24 20Q29 0 9 2Q9 14 24 13Q26 2 41 4Q39 14 26 14V20" fill="#78bf38"/><ellipse cx="24" cy="25" rx="23" ry="8" fill="#28995c"/><ellipse cx="24" cy="21" rx="15" ry="8" fill="#54ce73"/><circle cx="38" cy="20" r="6" fill="white"/><circle cx="38" cy="20" r="3" fill="#ffc831"/></symbol>
+<symbol id="hat1" viewBox="0 0 48 38"><path d="M6 31Q-3 10 24 9Q51 10 42 31Z" fill="#ff5147"/><path fill="#4cbb5b" d="M24 10L10 5L15 12L11 18L23 14L34 19L32 12L38 5L27 10L23 1Z"/><path stroke="#ffeab6" stroke-linecap="round" stroke-width="3" d="M12 20v2M30 23v2M20 25v2M37 19v2"/></symbol>
+<symbol id="hat2" viewBox="0 0 48 38"><ellipse cx="24" cy="29" rx="21" ry="5" fill="#286fc4"/><circle cx="24" cy="7" r="5" fill="#fd6743"/><ellipse cx="24" cy="18" rx="20" ry="12" fill="white"/><path stroke="#308be0" stroke-width="6" d="M7 25H41"/><circle cx="24" cy="22" r="5" fill="#ffbe35"/></symbol>
+<symbol id="hat3" viewBox="0 0 48 38"><path fill="#ffb31b" d="M4 9L15 17L24 4L33 17L44 9L39 33H9Z"/><path fill="#ffdc42" d="M7 13L15 20L24 9L33 20L41 13L38 28H10Z"/><circle cx="24" cy="21" r="4" fill="#ff595b"/><g fill="#ee9428"><circle cx="4" cy="9" r="3"/><circle cx="44" cy="9" r="3"/><circle cx="24" cy="4" r="3"/></g></symbol>
+<symbol id="mapico" viewBox="0 0 32 32"><g stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" fill="none"><path d="M3 7L12 3L21 7L29 3V25L21 29L12 25L3 29ZM12 3V25M21 7V29"/></g></symbol></defs></svg>
+<canvas id="sea"></canvas>
+<main>
+<div id="markers"></div><div id="guide" hidden><div id="needle"></div><span></span></div>
+<div id="menu"><canvas id="logo" width="1440" height="620"></canvas>
+<div class="stage"><button id="prev" aria-label="上一关"><svg style="transform:rotate(180deg)"><use href="#next"/></svg></button><span id="stageName"></span><button id="nextStage" aria-label="下一关"><svg><use href="#next"/></svg></button></div>
+<button class="big" id="begin"><svg><use href="#play"/></svg>开始游戏</button></div>
+<button class="chip" id="stylePicker"></button><div id="game" hidden><button id="mapBtn" class="round" title="切换地图 (M)" aria-label="切换地图"><svg><use href="#mapico"/></svg><canvas id="map" width="340" height="340"></canvas></button><div id="hud"><div class="chip"><svg><use href="#duck"/></svg><span id="count"></span></div><div class="chip" id="stars"></div></div>
+<div id="goal"></div><div id="hint"></div><div id="toast" hidden></div>
+<div id="stick" hidden><i></i></div><button id="dash" title="空格键冲刺"><svg><use href="#go"/></svg>冲刺</button></div>
+<div id="tools"><button id="sound" class="round" aria-label="切换音效"></button><button id="screen" class="round" title="全屏"><svg><use href="#full"/></svg></button><button id="stop" class="round" title="暂停 (Esc)" hidden><svg><use href="#pause"/></svg></button></div>
+<div id="dialog" hidden><div class="panel" id="wardrobe" hidden><h1>小鸭衣橱</h1><div class="hats"></div><button id="wear" class="big">戴好啦</button></div><div class="panel" id="summary"><div id="place"></div><h1></h1><div id="score"></div><div id="stats"></div><button class="big" id="continue"></button><div class="links"><button id="replay">重新开始</button><button id="back"><svg><use href="#home"/></svg>返回首页</button></div></div></div>
+</main>
+<script>/*THREE*/</script><script>/*GAME*/</script></body></html>
