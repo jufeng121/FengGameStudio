@@ -1,5 +1,13 @@
 # FengGameStudio
 
+**© 2026 [jufeng121](https://github.com/jufeng121) · [Personal NC-SA 1.0](LICENSE) · 未经书面许可禁止商用**
+
+原创部分可免费用于非商业用途，允许学习、修改和免费分享。分发改版须保留署名、标明修改、公开完整对应源码并沿用相同许可。商业授权可通过本仓库联系作者。
+
+Non-commercial use only. Credit the author, identify changes and publish corresponding source under the same terms when sharing modifications.
+
+Three.js 适用 MIT，详见 games 下两款游戏各自的 src/three.license。音效、图片等素材未单独确权前，请勿单独提取再授权。
+
 ## [下载发行版](https://github.com/jufeng121/FengGameStudio/releases/latest)
 
 选择 **FengGameStudio.zip**。解压后用 Edge 或 Chrome 打开喜欢的 HTML 文件。内含小鸭归队、猫咪钓鱼日记和鹈鹕动画，均可离线运行。
