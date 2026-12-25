@@ -1,5 +1,9 @@
 # FengGameStudio
 
+## [下载发行版](https://github.com/jufeng121/FengGameStudio/releases/latest)
+
+选择 **FengGameStudio.zip**。解压后用 Edge 或 Chrome 打开喜欢的 HTML 文件。内含小鸭归队、猫咪钓鱼日记和鹈鹕动画，均可离线运行。
+
 收录能离线运行的小游戏和交互动画。下载并解压整个仓库，或在 GitHub 打开下方对应的 HTML 文件，选择 **Download raw file**。双击下载好的文件即可运行。
 
 ## [小鸭归队](games/duckling-parade/index.html)
